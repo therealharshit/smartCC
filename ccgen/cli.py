@@ -8,7 +8,8 @@ from pathlib import Path
 import typer
 
 from ccgen.export.report import write_report
-from ccgen.models import CaptionCue, Decision, DecisionStatus, RunReport
+from ccgen.export.srt import cues_from_decisions, render_srt
+from ccgen.models import AudioEvent, Decision, DecisionStatus, RunReport
 
 app = typer.Typer(no_args_is_help=True)
 
@@ -26,16 +27,24 @@ def _validate_parent(path: Path, label: str) -> None:
 
 
 def _build_stub_report(source: Path) -> RunReport:
-    decision = Decision(
+    event = AudioEvent(
         event_id="evt_fixture_001",
         label="car horn",
+        start=1.0,
+        end=1.8,
+        audio_confidence=0.9,
+        model="fixture",
+    )
+    decision = Decision(
+        event_id=event.event_id,
+        label=event.label,
         decision=DecisionStatus.ACCEPTED,
         decision_score=0.8,
         caption_text="[car horn]",
         reasons=("fixture detector accepted a deterministic sample event",),
     )
-    cue = CaptionCue(index=1, start=1.0, end=1.8, text="[car horn]")
-    return RunReport(source=str(source), decisions=(decision,), cues=(cue,))
+    cues = cues_from_decisions((decision,), {event.event_id: (event.start, event.end)})
+    return RunReport(source=str(source), audio_events=(event,), decisions=(decision,), cues=cues)
 
 
 @app.callback()
@@ -63,7 +72,7 @@ def suggest(
         raise typer.BadParameter(f"unsupported detector: {detector}")
 
     run_report = _build_stub_report(video)
-    out.write_text("1\n00:00:01,000 --> 00:00:01,800\n[car horn]\n", encoding="utf-8")
+    out.write_text(render_srt(run_report.cues), encoding="utf-8")
     write_report(run_report, report)
     typer.echo(f"Wrote {out}")
     typer.echo(f"Wrote {report}")
