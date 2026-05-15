@@ -7,7 +7,7 @@ name = "intelligent-cc-generation"
 version = "0.1.0"
 description = "Precision-first non-speech closed-caption suggestion CLI."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.13"
 license = { text = "MIT" }
 authors = [
   { name = "PlanetRead CC Tool Contributors" }
@@ -19,6 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+  "build>=1,<2",
   "pytest>=8,<9",
   "ruff>=0.4,<1",
   "mypy>=1.10,<2",

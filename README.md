@@ -11,10 +11,14 @@ ambient sounds unless the scene provides evidence that the sound matters.
 Create a local virtual environment before installing dependencies:
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
 ```
+
+Python 3.11 and 3.12 are supported. Python 3.13 is intentionally excluded for
+now because pytest capture crashed in this local environment before test
+collection.
 
 Run checks:
 
@@ -22,6 +26,7 @@ Run checks:
 pytest
 ruff check .
 mypy ccgen
+python -m build
 ```
 
 ## MVP CLI Contract
