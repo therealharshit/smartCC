@@ -29,10 +29,25 @@ mypy ccgen
 python -m build
 ```
 
+## Project Status & Usage
+
+For detailed instructions on how to use the tool, install ML dependencies, and understand the scoring engine, see the [User Guide](USER_GUIDE.md).
+
+**Current Status:**
+- **Audio Detection:** Implemented using the MIT Audio Spectrogram Transformer (AST). Requires `pip install -e ".[ml]"`.
+- **Pipeline & Scoring:** Fully implemented (prioritizes high-impact sounds, penalizes ambient noise).
+- **Visual Reaction Detection:** Not yet implemented (currently uses a placeholder). Ambient sounds will currently be rejected because the scoring engine requires visual reaction evidence to accept them.
+
 ## MVP CLI Contract
 
+To test the pipeline quickly without ML models:
 ```bash
 ccgen suggest input.mp4 --detector fixture --out captions.srt --report decisions.json
+```
+
+To run with real ML audio detection (requires `[ml]` dependencies and `ffmpeg`):
+```bash
+ccgen suggest input.mp4 --detector ast --out captions.srt --report decisions.json
 ```
 
 The MVP ships local packaging only. Public PyPI/TestPyPI publishing is not in

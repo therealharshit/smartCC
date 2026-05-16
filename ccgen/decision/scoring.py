@@ -74,7 +74,9 @@ def score_event(
         reasons.append("no visual reaction evidence available")
 
     threshold = (
-        thresholds.high_priority_threshold if label in HIGH_PRIORITY_LABELS else thresholds.accept_threshold
+        thresholds.high_priority_threshold
+        if label in HIGH_PRIORITY_LABELS
+        else thresholds.accept_threshold
     )
     if score >= threshold:
         reasons.append(f"decision score {score:.2f} >= threshold {threshold:.2f}")

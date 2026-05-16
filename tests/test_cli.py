@@ -69,4 +69,4 @@ def test_suggest_fails_when_input_is_missing(tmp_path) -> None:
     )
 
     assert result.exit_code != 0
-    assert "does not exist" in result.output
+    assert "Invalid value for" in result.output
