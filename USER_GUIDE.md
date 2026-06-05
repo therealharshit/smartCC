@@ -2,7 +2,7 @@
 
 Welcome to the Intelligent CC Generation CLI. This tool analyzes your video files to suggest **non-speech closed captions** (like `[car horn]`, `[glass breaking]`, or `[dog barking]`) and exports them directly as editor-ready SRT files.
 
-Because this tool is built for accessibility editors at PlanetRead, it follows a **precision-first** philosophy. It favors accuracy over volume, actively avoiding cluttering the captions with low-impact background noise unless there is clear evidence that the sound matters to the scene.
+This tool follows a **precision-first** philosophy. It favors accuracy over volume, actively avoiding cluttering the captions with low-impact background noise unless there is clear evidence that the sound matters to the scene.
 
 ---
 

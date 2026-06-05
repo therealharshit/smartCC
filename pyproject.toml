@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11,<3.13"
 license = { text = "MIT" }
 authors = [
-  { name = "PlanetRead CC Tool Contributors" }
+  { name = "Harshit" }
 ]
 dependencies = [
   "pydantic>=2.7,<3",

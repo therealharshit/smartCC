@@ -2,9 +2,9 @@
 
 Precision-first CLI for suggesting meaningful non-speech closed-caption cues.
 
-The first target user is PlanetRead accessibility editors. The tool favors high
-precision over recall: it should avoid cluttering captions with low-impact
-ambient sounds unless the scene provides evidence that the sound matters.
+The tool favors high precision over recall: it avoids cluttering captions with
+low-impact ambient sounds unless the scene provides evidence that the sound
+matters.
 
 ## Development Setup
 
@@ -38,7 +38,7 @@ For detailed instructions on how to use the tool, install ML dependencies, and u
 - **Pipeline & Scoring:** Fully implemented (prioritizes high-impact sounds, penalizes ambient noise).
 - **Visual Reaction Detection:** Not yet implemented (currently uses a placeholder). Ambient sounds will currently be rejected because the scoring engine requires visual reaction evidence to accept them.
 
-## MVP CLI Contract
+## CLI Usage
 
 To test the pipeline quickly without ML models:
 ```bash
@@ -50,5 +50,5 @@ To run with real ML audio detection (requires `[ml]` dependencies and `ffmpeg`):
 ccgen suggest input.mp4 --detector ast --out captions.srt --report decisions.json
 ```
 
-The MVP ships local packaging only. Public PyPI/TestPyPI publishing is not in
-scope until the maintainer decides otherwise.
+The project currently ships local packaging only. Public PyPI/TestPyPI
+publishing is not in scope until the maintainer decides otherwise.
